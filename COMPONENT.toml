@@ -3,7 +3,7 @@ name = "SigmaOS-xfsprogs"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS SigmaOS-xfsprogs component"
+description = "SigmaOS-xfsprogs component"
 upstream = []
 
 [contract]

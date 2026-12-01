@@ -1,6 +1,6 @@
 # SigmaOS-xfsprogs
 
-SigmaOS SigmaOS-xfsprogs component
+SigmaOS-xfsprogs component
 
 - **Category:** Components
 - **Engine:** component
