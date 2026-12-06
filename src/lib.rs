@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-xfsprogs - XFS Filesystem Utilities component
 // xfsprogs-style tools for XFS filesystem administration in SigmaOS,
 // inspired by Arch's xfsprogs package (mkfs.xfs, xfs_repair, xfs_info, etc.)
