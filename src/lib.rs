@@ -314,14 +314,9 @@ pub fn check_filesystem(sb: &XfsSuperblock) -> FsckResult {
 }
 
 /// Estimate optimal block size for a filesystem
-pub fn recommended_block_size(total_bytes: u64) -> u32 {
-    if total_bytes < 300 * 1024 * 1024 {
-        4096 // small fs: 4K blocks
-    } else if total_bytes < 10 * 1024 * 1024 * 1024 {
-        4096
-    } else {
-        4096 // XFS default is always 4K in practice
-    }
+pub fn recommended_block_size(_total_bytes: u64) -> u32 {
+    // XFS uses 4K blocks across supported filesystem sizes in practice.
+    4096
 }
 
 /// Estimate optimal inode size
