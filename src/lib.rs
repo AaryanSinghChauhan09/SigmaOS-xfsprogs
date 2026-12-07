@@ -47,13 +47,13 @@ impl AgGeometry {
 /// XFS superblock information
 #[derive(Debug, Clone)]
 pub struct XfsSuperblock {
-    pub magic: u32,              // 0x58465342 "XFSB"
-    pub block_size: u32,         // 512, 1024, 2048, 4096, 8192
+    pub magic: u32,      // 0x58465342 "XFSB"
+    pub block_size: u32, // 512, 1024, 2048, 4096, 8192
     pub ag_count: u32,
     pub ag_size: u64,
     pub total_blocks: u64,
     pub free_blocks: u64,
-    pub log_start_block: u64,    // journal location
+    pub log_start_block: u64, // journal location
     pub log_blocks: u64,
     pub realtime_start: u64,
     pub realtime_blocks: u64,
@@ -136,39 +136,67 @@ impl XfsSuperblock {
 
 /// XFS feature flag bits (subset)
 pub mod features {
-    pub const FINOMAP: u64 = 0x0000_0001;        // inode level extents
-    pub const EXTWIDTH: u64 = 0x0000_0002;       // large extent counters
-    pub const ASANAME: u64 = 0x0000_0004;        // attr in shortform
-    pub const PROJID32BIT: u64 = 0x0000_0008;    // 32-bit project IDs
-    pub const SPARSE_INODES: u64 = 0x0000_0010;  // sparse inode chunks
-    pub const METADIRV2: u64 = 0x0000_0020;       // metadata dir v2
-    pub const LAZYSB_COUNT: u64 = 0x0000_0040;   // lazy sb counters
-    pub const BIGTIME: u64 = 0x0000_0080;        // big timestamps
-    pub const V3INOPS: u64 = 0x0000_0100;        // v3 inodes
-    pub const CRC: u64 = 0x0000_0200;            // CRC32C checksums
-    pub const SPINODES: u64 = 0x0000_0400;       // sparse inode chunks
+    pub const FINOMAP: u64 = 0x0000_0001; // inode level extents
+    pub const EXTWIDTH: u64 = 0x0000_0002; // large extent counters
+    pub const ASANAME: u64 = 0x0000_0004; // attr in shortform
+    pub const PROJID32BIT: u64 = 0x0000_0008; // 32-bit project IDs
+    pub const SPARSE_INODES: u64 = 0x0000_0010; // sparse inode chunks
+    pub const METADIRV2: u64 = 0x0000_0020; // metadata dir v2
+    pub const LAZYSB_COUNT: u64 = 0x0000_0040; // lazy sb counters
+    pub const BIGTIME: u64 = 0x0000_0080; // big timestamps
+    pub const V3INOPS: u64 = 0x0000_0100; // v3 inodes
+    pub const CRC: u64 = 0x0000_0200; // CRC32C checksums
+    pub const SPINODES: u64 = 0x0000_0400; // sparse inode chunks
     pub const METADIRV2_INO32: u64 = 0x0000_0800;
-    pub const NREXT64: u64 = 0x0000_1000;        // 64-bit extent counts
+    pub const NREXT64: u64 = 0x0000_1000; // 64-bit extent counts
     pub const EXCHANGE_RANGE: u64 = 0x0000_2000;
 }
 
 /// Human-readable feature names
 pub fn feature_names(flags: u64) -> Vec<&'static str> {
     let mut names = Vec::new();
-    if flags & features::FINOMAP != 0 { names.push("finomap"); }
-    if flags & features::EXTWIDTH != 0 { names.push("extwidth"); }
-    if flags & features::ASANAME != 0 { names.push("asaname"); }
-    if flags & features::PROJID32BIT != 0 { names.push("projid32bit"); }
-    if flags & features::SPARSE_INODES != 0 { names.push("sparse-inodes"); }
-    if flags & features::METADIRV2 != 0 { names.push("metadirv2"); }
-    if flags & features::LAZYSB_COUNT != 0 { names.push("lazysbcount"); }
-    if flags & features::BIGTIME != 0 { names.push("bigtime"); }
-    if flags & features::V3INOPS != 0 { names.push("v3inops"); }
-    if flags & features::CRC != 0 { names.push("crc"); }
-    if flags & features::SPINODES != 0 { names.push("sparse-inodes"); }
-    if flags & features::METADIRV2_INO32 != 0 { names.push("metadirv2-ino32"); }
-    if flags & features::NREXT64 != 0 { names.push("nrext64"); }
-    if flags & features::EXCHANGE_RANGE != 0 { names.push("exchange-range"); }
+    if flags & features::FINOMAP != 0 {
+        names.push("finomap");
+    }
+    if flags & features::EXTWIDTH != 0 {
+        names.push("extwidth");
+    }
+    if flags & features::ASANAME != 0 {
+        names.push("asaname");
+    }
+    if flags & features::PROJID32BIT != 0 {
+        names.push("projid32bit");
+    }
+    if flags & features::SPARSE_INODES != 0 {
+        names.push("sparse-inodes");
+    }
+    if flags & features::METADIRV2 != 0 {
+        names.push("metadirv2");
+    }
+    if flags & features::LAZYSB_COUNT != 0 {
+        names.push("lazysbcount");
+    }
+    if flags & features::BIGTIME != 0 {
+        names.push("bigtime");
+    }
+    if flags & features::V3INOPS != 0 {
+        names.push("v3inops");
+    }
+    if flags & features::CRC != 0 {
+        names.push("crc");
+    }
+    if flags & features::SPINODES != 0 {
+        names.push("sparse-inodes");
+    }
+    if flags & features::METADIRV2_INO32 != 0 {
+        names.push("metadirv2-ino32");
+    }
+    if flags & features::NREXT64 != 0 {
+        names.push("nrext64");
+    }
+    if flags & features::EXCHANGE_RANGE != 0 {
+        names.push("exchange-range");
+    }
     names
 }
 
@@ -329,15 +357,28 @@ pub enum XfsCommand {
     /// xfs_info - display filesystem info
     Info { device: String },
     /// xfs_growfs - grow filesystem
-    GrowFs { mountpoint: String, new_size_bytes: u64 },
+    GrowFs {
+        mountpoint: String,
+        new_size_bytes: u64,
+    },
     /// xfs_quota - manage quotas
-    Quota { mountpoint: String, user: Option<String>, limit_bytes: u64 },
+    Quota {
+        mountpoint: String,
+        user: Option<String>,
+        limit_bytes: u64,
+    },
 }
 
 /// Build mkfs.xfs command args
 pub fn mkfs_args(cmd: &XfsCommand) -> Vec<String> {
     match cmd {
-        XfsCommand::Mkfs { device, block_size, label, force, .. } => {
+        XfsCommand::Mkfs {
+            device,
+            block_size,
+            label,
+            force,
+            ..
+        } => {
             let mut args = vec!["mkfs.xfs".to_string()];
             args.push(format!("-b{}", block_size));
             if let Some(l) = label {
@@ -349,24 +390,39 @@ pub fn mkfs_args(cmd: &XfsCommand) -> Vec<String> {
             args.push(device.clone());
             args
         }
-        XfsCommand::Repair { device, dry_run, aggressive } => {
+        XfsCommand::Repair {
+            device,
+            dry_run,
+            aggressive,
+        } => {
             let mut args = vec!["xfs_repair".to_string()];
-            if *dry_run { args.push("-n".to_string()); }
-            if *aggressive { args.push("-v".to_string()); }
+            if *dry_run {
+                args.push("-n".to_string());
+            }
+            if *aggressive {
+                args.push("-v".to_string());
+            }
             args.push(device.clone());
             args
         }
         XfsCommand::Info { device } => {
             vec!["xfs_info".to_string(), device.clone()]
         }
-        XfsCommand::GrowFs { mountpoint, new_size_bytes } => {
+        XfsCommand::GrowFs {
+            mountpoint,
+            new_size_bytes,
+        } => {
             vec![
                 "xfs_growfs".to_string(),
                 format!("-D{}", new_size_bytes),
                 mountpoint.clone(),
             ]
         }
-        XfsCommand::Quota { mountpoint, user, limit_bytes } => {
+        XfsCommand::Quota {
+            mountpoint,
+            user,
+            limit_bytes,
+        } => {
             let mut args = vec!["xfs_quota".to_string(), "-x".to_string()];
             if let Some(u) = user {
                 args.push(format!("-u{}", u));
@@ -447,8 +503,18 @@ mod tests {
     #[test]
     fn test_inode_types() {
         let file = XfsInode {
-            ino: 1, mode: 0o100644, uid: 0, gid: 0, size: 0, blocks: 0,
-            atime: 0, mtime: 0, ctime: 0, rdev: None, nlink: 1, flags: 0,
+            ino: 1,
+            mode: 0o100644,
+            uid: 0,
+            gid: 0,
+            size: 0,
+            blocks: 0,
+            atime: 0,
+            mtime: 0,
+            ctime: 0,
+            rdev: None,
+            nlink: 1,
+            flags: 0,
         };
         assert!(file.is_file());
         assert!(!file.is_dir());

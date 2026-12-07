@@ -6,13 +6,20 @@ use std::path::PathBuf;
 use std::process::{exit, Command};
 
 const TOOLS: &[&str] = &[
-    "xfs_info", "xfs_db", "xfs_repair", "xfs_quota", "xfs_growfs", "xfs_admin",
+    "xfs_info",
+    "xfs_db",
+    "xfs_repair",
+    "xfs_quota",
+    "xfs_growfs",
+    "xfs_admin",
 ];
 
 fn which(prog: &str) -> Option<PathBuf> {
     for dir in env::split_paths(&env::var_os("PATH")?) {
         let cand = dir.join(prog);
-        if cand.is_file() { return Some(cand); }
+        if cand.is_file() {
+            return Some(cand);
+        }
     }
     None
 }
@@ -25,7 +32,9 @@ fn usage() -> ! {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
-    if args.is_empty() { usage(); }
+    if args.is_empty() {
+        usage();
+    }
     let tool = &args[0];
     if tool == "list" || tool == "status" {
         for t in TOOLS {
@@ -46,6 +55,9 @@ fn main() {
     };
     match Command::new(&path).args(&args[1..]).status() {
         Ok(s) => exit(s.code().unwrap_or(1)),
-        Err(e) => { eprintln!("sigmaos-xfsprogs: failed to run {tool}: {e}"); exit(1); }
+        Err(e) => {
+            eprintln!("sigmaos-xfsprogs: failed to run {tool}: {e}");
+            exit(1);
+        }
     }
 }
