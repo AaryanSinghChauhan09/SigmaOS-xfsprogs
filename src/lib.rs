@@ -278,7 +278,7 @@ pub struct FsckResult {
     pub issues: Vec<String>,
 }
 
-/// Run a simulated filesystem check
+/// Run a filesystem consistency check against a parsed XFS superblock
 pub fn check_filesystem(sb: &XfsSuperblock) -> FsckResult {
     let mut issues = Vec::new();
     let mut errors = 0u32;
