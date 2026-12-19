@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xfsprogs-maintenance
-description: Maintain SigmaOS-xfsprogs (system): SigmaOS-xfsprogs component
+description: "Maintain SigmaOS-xfsprogs (system): SigmaOS-xfsprogs component"
 ---
 
 # SigmaOS-xfsprogs Maintenance & Parity Skill
