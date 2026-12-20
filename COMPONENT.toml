@@ -3,7 +3,7 @@ name = "SigmaOS-xfsprogs"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS-xfsprogs component"
+description = "sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS"
 upstream = []
 
 [contract]
