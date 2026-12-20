@@ -1,6 +1,6 @@
 # SigmaOS-xfsprogs
 
-SigmaOS-xfsprogs component
+sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS.
 
 ## Overview
 
