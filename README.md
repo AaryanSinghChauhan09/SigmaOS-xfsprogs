@@ -27,4 +27,4 @@ sigmaos-xfsprogs --help    # <tool> [args] — allowlisted: xfs_info, xfs_db, xf
 
 ## See Also
 
-- [SigmaOS-zfs](../SigmaOS-zfs/README.md) — ZFS management- [SigmaOS-snapshot](../SigmaOS-snapshot/README.md) — Btrfs snapshots
+- [SigmaOS-zfs](https://github.com/AaryanSinghChauhan09/SigmaOS-zfs) — ZFS management- [SigmaOS-snapshot](https://github.com/AaryanSinghChauhan09/SigmaOS-snapshot) — Btrfs snapshots
