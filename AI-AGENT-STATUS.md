@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-xfsprogs
 - **Description:** sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS
-- **Implementation:** Rust crate — 2 source file(s), ~635 LOC
+- **Implementation:** Rust — 3 source file(s), ~645 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
 - **Last commit:** docs(readme): regenerate with extracted CLI usage (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
