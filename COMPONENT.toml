@@ -7,7 +7,7 @@ description = "sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaO
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-xfsprogs"]
 depends_on = []
 
 [maturity]
