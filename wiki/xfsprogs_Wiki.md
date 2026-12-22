@@ -4,7 +4,7 @@ SigmaOS-xfsprogs component
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-xfsprogs`
 - **Maturity:** Implemented
 - **Language:** rust
 
