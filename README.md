@@ -1,6 +1,6 @@
 # SigmaOS-xfsprogs
 
-- **Description:** sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS
+- **Description:** Allowlisted xfsprogs tool wrapper for SigmaOS
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~635 non-empty LOC
 - **Tests:** `tests/` present

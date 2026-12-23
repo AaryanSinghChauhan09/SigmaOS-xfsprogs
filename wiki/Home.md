@@ -1,10 +1,10 @@
 # SigmaOS-xfsprogs
 
-sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS.
+Allowlisted xfsprogs tool wrapper for SigmaOS.
 
 ## Overview
 
-`SigmaOS-xfsprogs` — sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS. It follows the fleet-wide
+`SigmaOS-xfsprogs` — Allowlisted xfsprogs tool wrapper for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
