@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS"
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
