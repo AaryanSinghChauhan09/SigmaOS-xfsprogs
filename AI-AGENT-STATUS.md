@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-xfsprogs
-- **Description:** sigmaos-xfsprogs — allowlisted xfsprogs tool wrapper for SigmaOS
+- **Description:** Allowlisted xfsprogs tool wrapper for SigmaOS
 - **Implementation:** Rust — 3 source file(s), ~645 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** fix: replace scaffold Apache-2.0 LICENSE with GPL-3.0-or-later text (2026-12-22)
-- **Working tree:** clean
+- **Last commit:** docs: strip name-prefix from component description (2026-12-23)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
